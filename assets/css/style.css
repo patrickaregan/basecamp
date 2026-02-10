@@ -1,0 +1,81 @@
+:root{
+  --hero-a: rgba(99, 102, 241, 0.18);
+  --hero-b: rgba(16, 185, 129, 0.14);
+  --hero-c: rgba(249, 115, 22, 0.10);
+}
+
+.brand-mark{
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.hero-grad{
+  background:
+    radial-gradient(1200px 420px at 15% 10%, var(--hero-a), transparent 60%),
+    radial-gradient(900px 400px at 85% 15%, var(--hero-b), transparent 60%),
+    radial-gradient(900px 400px at 50% 90%, var(--hero-c), transparent 60%);
+}
+
+.route{
+  animation: fadeIn 120ms ease-out;
+}
+
+@keyframes fadeIn{
+  from{ opacity: 0; transform: translateY(2px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+.step-icon{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(13,110,253,.10);
+}
+
+code{
+  white-space: nowrap;
+}
+
+.card{
+  border-radius: 1rem;
+}
+
+.rounded-4{
+  border-radius: 1rem !important;
+}
+
+pre code{
+  white-space: pre;
+}
+
+.kbd{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  padding: .1rem .35rem;
+  border: 1px solid var(--bs-border-color);
+  border-bottom-width: 2px;
+  border-radius: .4rem;
+  background: var(--bs-tertiary-bg);
+}
+
+.page-card{
+  transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+}
+.page-card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.08);
+}
+
+.tag{
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  font-size: .75rem;
+  padding: .2rem .5rem;
+  border-radius: 999px;
+  border: 1px solid var(--bs-border-color);
+  background: var(--bs-tertiary-bg);
+  color: var(--bs-secondary-color);
+}

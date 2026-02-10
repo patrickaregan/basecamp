@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Basecamp — Team Upskilling Hub</title>
+  <meta name="description" content="Basecamp: a lightweight, offline-friendly team hub for dev upskilling and GenAI toolsets." />
+
+  <!-- Bootstrap (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%95%EF%B8%8F%3C/text%3E%3C/svg%3E">
+</head>
+
+<body class="bg-body">
+  <!-- Top Nav -->
+  <nav class="navbar navbar-expand-lg sticky-top bg-body-tertiary border-bottom">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home" data-route="home">
+        <span class="brand-mark">🏕️</span>
+        <span class="fw-semibold">Basecamp</span>
+        <span class="badge text-bg-secondary ms-1 d-none d-sm-inline">v1</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"
+              aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#home" data-route="home"><i class="bi bi-house"></i> Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#checklist" data-route="checklist"><i class="bi bi-check2-square"></i> Checklist</a></li>
+          <li class="nav-item"><a class="nav-link" href="#playbook" data-route="playbook"><i class="bi bi-journal-text"></i> Playbook</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pages" data-route="pages"><i class="bi bi-collection"></i> Pages</a></li>
+          <li class="nav-item"><a class="nav-link" href="#office-hours" data-route="office-hours"><i class="bi bi-calendar2-week"></i> Office Hours</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button id="btnTheme" class="btn btn-outline-secondary btn-sm" type="button" title="Toggle theme">
+            <i class="bi bi-moon-stars"></i>
+            <span class="d-none d-md-inline">Theme</span>
+          </button>
+          <button id="btnReset" class="btn btn-outline-danger btn-sm" type="button" title="Reset my local progress">
+            <i class="bi bi-arrow-counterclockwise"></i>
+            <span class="d-none d-md-inline">Reset</span>
+          </button>
+          <a class="btn btn-primary btn-sm" href="./README.html" target="_blank" rel="noopener">
+            <i class="bi bi-box-arrow-up-right"></i>
+            <span class="d-none d-md-inline">Quickstart</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero / Status -->
+  <header class="py-4 py-lg-5 hero-grad border-bottom">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <h1 class="display-6 fw-bold mb-2">Upskill together. Ship confidently.</h1>
+          <p class="lead mb-3">
+            Basecamp is a lightweight, static site your team can run locally (no server required) to
+            level-up on <span class="fw-semibold">development fundamentals</span> and <span class="fw-semibold">GenAI toolsets</span>.
+          </p>
+
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary" href="#checklist" data-route="checklist">
+              <i class="bi bi-rocket-takeoff"></i> Start the Checklist
+            </a>
+            <a class="btn btn-outline-secondary" href="#pages" data-route="pages">
+              <i class="bi bi-collection"></i> Browse Team Pages
+            </a>
+            <a class="btn btn-outline-secondary" href="#playbook" data-route="playbook">
+              <i class="bi bi-journal-text"></i> Read the Playbook
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card shadow-sm border-0">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div>
+                  <div class="text-secondary small">Your local progress</div>
+                  <div class="h4 mb-0" id="progressPct">0%</div>
+                </div>
+                <span class="badge text-bg-success align-self-start" id="progressBadge">Getting started</span>
+              </div>
+
+              <div class="progress mt-3" role="progressbar" aria-label="Checklist progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+              </div>
+
+              <div class="d-flex justify-content-between mt-2 small text-secondary">
+                <span id="progressDone">0 done</span>
+                <span id="progressTotal">0 total</span>
+              </div>
+
+              <hr class="my-3" />
+
+              <div class="d-flex flex-column gap-2">
+                <div class="d-flex align-items-center gap-2">
+                  <i class="bi bi-info-circle text-secondary"></i>
+                  <span class="small">Progress is saved in your browser (localStorage).</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <i class="bi bi-shield-check text-secondary"></i>
+                  <span class="small">No telemetry. No external API calls.</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <i class="bi bi-git text-secondary"></i>
+                  <span class="small">Get updates from main: <code>git pull origin main</code></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="py-4">
+    <div class="container">
+
+      <!-- Route: Home -->
+      <section id="view-home" class="route">
+        <div class="row g-3">
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h4 mb-2">How this repo is meant to work</h2>
+                <ol class="mb-0">
+                  <li>Clone the repo and open <code>index.html</code> in a browser.</li>
+                  <li>Use the checklist to set up your dev environment and learn core workflows.</li>
+                  <li>Create a personal page at <code>/pages/&lt;your-username&gt;/index.html</code>.</li>
+                  <li>Add yourself to <code>/pages/manifest.json</code> so you appear in the Pages directory.</li>
+                  <li>Submit a PR so others can pull your updates from <code>main</code>.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="card border-0 shadow-sm mt-3">
+              <div class="card-body">
+                <h2 class="h4 mb-2">Suggested learning path</h2>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="p-3 rounded-4 bg-body-tertiary border">
+                      <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="step-icon"><i class="bi bi-1-circle"></i></span>
+                        <div class="fw-semibold">Fundamentals</div>
+                      </div>
+                      <ul class="small mb-0">
+                        <li>Git basics (clone, branch, commit, push, pull)</li>
+                        <li>HTML/CSS/JS essentials</li>
+                        <li>Debugging with DevTools</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="p-3 rounded-4 bg-body-tertiary border">
+                      <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="step-icon"><i class="bi bi-2-circle"></i></span>
+                        <div class="fw-semibold">Practical building</div>
+                      </div>
+                      <ul class="small mb-0">
+                        <li>Build a static page for your username</li>
+                        <li>Use reusable UI components</li>
+                        <li>Document what you learned</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="p-3 rounded-4 bg-body-tertiary border">
+                      <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="step-icon"><i class="bi bi-3-circle"></i></span>
+                        <div class="fw-semibold">GenAI toolset</div>
+                      </div>
+                      <ul class="small mb-0">
+                        <li>Prompting patterns (tasking, constraints, examples)</li>
+                        <li>Using Copilot/ChatGPT to accelerate, not replace thinking</li>
+                        <li>Writing good commit messages + PR descriptions</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="p-3 rounded-4 bg-body-tertiary border">
+                      <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="step-icon"><i class="bi bi-4-circle"></i></span>
+                        <div class="fw-semibold">SRE-to-dev bridge</div>
+                      </div>
+                      <ul class="small mb-0">
+                        <li>Automate a runbook step</li>
+                        <li>Parse logs (JSON, regex basics)</li>
+                        <li>Simple dashboards (static + local data)</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="alert alert-info mt-3 mb-0">
+                  <div class="d-flex gap-2">
+                    <i class="bi bi-lightbulb"></i>
+                    <div>
+                      <div class="fw-semibold">Tip for leaders</div>
+                      <div class="small">
+                        Keep <code>main</code> stable. Encourage small PRs. Use directory-per-user to avoid merge conflicts.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h5 mb-3">Quick actions</h2>
+                <div class="d-grid gap-2">
+                  <a class="btn btn-outline-primary" href="#checklist" data-route="checklist"><i class="bi bi-check2-square"></i> Open Checklist</a>
+                  <a class="btn btn-outline-primary" href="#pages" data-route="pages"><i class="bi bi-collection"></i> Open Pages</a>
+                  <a class="btn btn-outline-primary" href="#office-hours" data-route="office-hours"><i class="bi bi-calendar2-week"></i> Office Hours</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="card border-0 shadow-sm mt-3">
+              <div class="card-body">
+                <h2 class="h5 mb-2">Definition of Done</h2>
+                <ul class="small mb-0">
+                  <li>You can clone, branch, commit, push, and open a PR.</li>
+                  <li>You can make a small UI change and explain it.</li>
+                  <li>You can use DevTools to debug.</li>
+                  <li>You created your page under <code>/pages</code>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card border-0 shadow-sm mt-3">
+              <div class="card-body">
+                <h2 class="h5 mb-2">Repo conventions</h2>
+                <ul class="small mb-0">
+                  <li><code>/assets</code> shared CSS/JS</li>
+                  <li><code>/pages/&lt;username&gt;</code> personal space</li>
+                  <li><code>/pages/manifest.json</code> directory listing</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Route: Checklist -->
+      <section id="view-checklist" class="route d-none">
+        <div class="d-flex flex-column flex-lg-row gap-3 align-items-start">
+          <div class="flex-grow-1">
+            <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-2">
+              <div>
+                <h2 class="h4 mb-1">Developer Setup Checklist</h2>
+                <div class="text-secondary small">Mark items as complete. Your progress is saved locally.</div>
+              </div>
+
+              <div class="d-flex gap-2 align-items-center">
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text"><i class="bi bi-search"></i></span>
+                  <input id="chkSearch" type="search" class="form-control" placeholder="Search checklist…" />
+                </div>
+                <select id="chkFilter" class="form-select form-select-sm" style="min-width: 160px;">
+                  <option value="all">All items</option>
+                  <option value="todo">To do</option>
+                  <option value="done">Done</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="checklistContainer" class="vstack gap-3"></div>
+          </div>
+
+          <aside style="min-width: 280px; width: 340px;" class="w-100 w-lg-auto">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <div class="text-secondary small">Progress</div>
+                    <div class="h3 mb-0" id="chkPct">0%</div>
+                  </div>
+                  <span class="badge text-bg-success" id="chkBadge">Getting started</span>
+                </div>
+
+                <div class="progress mt-3" role="progressbar" aria-label="Checklist progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-bar" id="chkBar" style="width: 0%"></div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-2 small text-secondary">
+                  <span id="chkDone">0 done</span>
+                  <span id="chkTotal">0 total</span>
+                </div>
+
+                <hr class="my-3" />
+
+                <div class="small text-secondary mb-2">Suggested order</div>
+                <ol class="small mb-0">
+                  <li>Git + SSH</li>
+                  <li>Editor</li>
+                  <li>Browser DevTools</li>
+                  <li>Repo workflow</li>
+                  <li>GenAI basics</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="card border-0 shadow-sm mt-3">
+              <div class="card-body">
+                <h3 class="h6 mb-2">Common Git updates</h3>
+                <pre class="small mb-0"><code>git switch main
+git pull origin main
+
+# keep your branch current
+git fetch origin
+git switch my-branch
+git merge origin/main</code></pre>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Route: Playbook -->
+      <section id="view-playbook" class="route d-none">
+        <div class="row g-3">
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h4 mb-2">Playbook</h2>
+                <p class="text-secondary">
+                  Use this as a lightweight guide for how we build, learn, and contribute.
+                </p>
+
+                <div class="accordion" id="playbookAcc">
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#pb1">
+                        1) Working agreement
+                      </button>
+                    </h2>
+                    <div id="pb1" class="accordion-collapse collapse show" data-bs-parent="#playbookAcc">
+                      <div class="accordion-body">
+                        <ul class="mb-0">
+                          <li>Prefer small PRs (easy to review, easy to merge).</li>
+                          <li>Assume good intent. Ask questions early in Office Hours.</li>
+                          <li>Use GenAI to accelerate learning, but explain what you shipped.</li>
+                          <li>Keep secrets out of the repo (no tokens, keys, internal URLs).</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pb2">
+                        2) Branch & PR workflow (recommended)
+                      </button>
+                    </h2>
+                    <div id="pb2" class="accordion-collapse collapse" data-bs-parent="#playbookAcc">
+                      <div class="accordion-body">
+                        <ol class="mb-0">
+                          <li>Create a branch: <code>git switch -c pages/&lt;username&gt;</code></li>
+                          <li>Add your page under <code>/pages/&lt;username&gt;</code></li>
+                          <li>Update <code>/pages/manifest.json</code></li>
+                          <li>Commit with a clear message.</li>
+                          <li>Push branch + open a PR.</li>
+                        </ol>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pb3">
+                        3) GenAI usage guidelines
+                      </button>
+                    </h2>
+                    <div id="pb3" class="accordion-collapse collapse" data-bs-parent="#playbookAcc">
+                      <div class="accordion-body">
+                        <ul class="mb-0">
+                          <li>Tell the model the goal, constraints, and audience.</li>
+                          <li>Ask for a plan first if you feel lost.</li>
+                          <li>When you paste code, request “explain each change.”</li>
+                          <li>Never paste sensitive data into external tools.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pb4">
+                        4) “SRE to Dev” starter projects
+                      </button>
+                    </h2>
+                    <div id="pb4" class="accordion-collapse collapse" data-bs-parent="#playbookAcc">
+                      <div class="accordion-body">
+                        <ul class="mb-0">
+                          <li>Parse a log file and summarize errors (client-side JS).</li>
+                          <li>Build a static runbook checklist for an incident type.</li>
+                          <li>Visualize latency from a CSV (client-side chart).</li>
+                          <li>Create a “known issues” page with search and tags.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <h3 class="h6 mb-2">What to contribute</h3>
+                <ul class="small mb-0">
+                  <li>A personal page</li>
+                  <li>A “how-to” note (markdown → HTML)</li>
+                  <li>A reusable UI component</li>
+                  <li>A checklist improvement</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card border-0 shadow-sm mt-3">
+              <div class="card-body">
+                <h3 class="h6 mb-2">Keep it simple</h3>
+                <p class="small text-secondary mb-0">
+                  This site stays static on purpose. No backend, no build steps. If something needs a server,
+                  we make a separate repo or a later “v2” track.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Route: Pages -->
+      <section id="view-pages" class="route d-none">
+        <div class="d-flex flex-wrap gap-2 align-items-end justify-content-between mb-2">
+          <div>
+            <h2 class="h4 mb-1">Team Pages</h2>
+            <div class="text-secondary small">
+              Add your page under <code>/pages/&lt;username&gt;</code> and register it in <code>/pages/manifest.json</code>.
+            </div>
+          </div>
+
+          <div class="input-group input-group-sm" style="max-width: 420px;">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input id="pagesSearch" type="search" class="form-control" placeholder="Search by name, topic, or username…" />
+          </div>
+        </div>
+
+        <div id="pagesGrid" class="row g-3"></div>
+
+        <div class="alert alert-secondary mt-3 mb-0">
+          <div class="d-flex gap-2">
+            <i class="bi bi-folder-plus"></i>
+            <div>
+              <div class="fw-semibold">How to add yours</div>
+              <div class="small mb-2">Copy the sample folder, then update the manifest entry.</div>
+              <pre class="small mb-0"><code>cp -R pages/sample-user pages/&lt;your-username&gt;
+# edit pages/&lt;your-username&gt;/index.html
+# edit pages/manifest.json to add your entry</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Route: Office Hours -->
+      <section id="view-office-hours" class="route d-none">
+        <div class="row g-3">
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h4 mb-2">Office Hours</h2>
+                <p class="text-secondary">
+                  Use Office Hours to unblock quickly. Bring your laptop and a question.
+                </p>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="p-3 border rounded-4 bg-body-tertiary">
+                      <div class="fw-semibold mb-1"><i class="bi bi-calendar-event"></i> Weekly cadence</div>
+                      <div class="small text-secondary">
+                        Add your actual schedule here (e.g., Tue 2–3pm, Thu 11–12).
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="p-3 border rounded-4 bg-body-tertiary">
+                      <div class="fw-semibold mb-1"><i class="bi bi-people"></i> What to bring</div>
+                      <ul class="small text-secondary mb-0">
+                        <li>Your branch pulled up</li>
+                        <li>The error message</li>
+                        <li>What you tried</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <hr class="my-3" />
+
+                <h3 class="h6 mb-2">Suggested agenda</h3>
+                <ol class="small mb-0">
+                  <li>10 min: quick wins + announcements</li>
+                  <li>30 min: pairing / debugging</li>
+                  <li>10 min: PR review coaching</li>
+                  <li>10 min: next steps</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <h3 class="h6 mb-2">Fast help prompts</h3>
+                <div class="small text-secondary">
+                  Copy/paste these into your GenAI tool:
+                </div>
+                <hr class="my-2" />
+                <div class="small">
+                  <div class="fw-semibold">Debugging</div>
+                  <div class="text-secondary">“Here’s my code + the error. Explain the root cause and show the smallest fix.”</div>
+                  <hr class="my-2" />
+                  <div class="fw-semibold">Git confusion</div>
+                  <div class="text-secondary">“I’m on branch X. I need latest main. What commands should I run and why?”</div>
+                  <hr class="my-2" />
+                  <div class="fw-semibold">Learning</div>
+                  <div class="text-secondary">“Explain this code line-by-line, then ask me 3 questions to check understanding.”</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-4 border-top bg-body-tertiary">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-2">
+        <div>
+          <div class="fw-semibold">Basecamp</div>
+          <div class="text-secondary small">Static, local-first upskilling hub.</div>
+        </div>
+        <div class="text-secondary small">
+          <span id="buildStamp"></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="appToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+        <strong class="me-auto">Basecamp</strong>
+        <small class="text-secondary" id="toastTime">now</small>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body" id="toastBody">Saved.</div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+          crossorigin="anonymous"></script>
+
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

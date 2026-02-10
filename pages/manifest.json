@@ -1,0 +1,15 @@
+[
+  {
+    "username": "sample-user",
+    "name": "Sample User",
+    "title": "SRE learning to build",
+    "description": "A starter page you can copy and customize.",
+    "tags": [
+      "html",
+      "css",
+      "javascript",
+      "sre"
+    ],
+    "path": "./pages/sample-user/index.html"
+  }
+]
